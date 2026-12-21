@@ -2,7 +2,7 @@
 /**
  * Plugin Name:  FGR Password Protect
  * Description:  Ein Plugin der Freien Gestalterischen Republik. Schützt die gesamte Website mit einem Passwort. Gestaltung im FGR-Design oder individuell (Logo, Farben, Schrift).
- * Version:      1.0.0
+ * Version:      1.0.1
  * Author:       Freie Gestalterische Republik
  * Author URI:   https://fgr.design
  * License:      GPL-2.0-or-later
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FGR_PWP_VERSION', '1.0.0' );
+define( 'FGR_PWP_VERSION', '1.0.1' );
 define( 'FGR_PWP_OPTION', 'fgr_password_protect' );
 define( 'FGR_PWP_COOKIE', 'fgr_pwp_access' );
 

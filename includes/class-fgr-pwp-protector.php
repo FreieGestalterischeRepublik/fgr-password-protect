@@ -175,26 +175,13 @@ class FGR_PWP_Protector {
         return 'Das Passwort ist leider nicht korrekt.';
     }
 
-    /** wp-login.php und die Login-Adresse von FGR Hide Login immer erreichbar lassen */
+    /**
+     * Läuft gerade wirklich die Login-Seite? wp-login.php und die Login-Adresse von FGR Hide Login kommen
+     * normalerweise gar nicht bis template_redirect und bleiben deshalb ohnehin erreichbar. Bewusst nicht
+     * an der aufgerufenen Adresse festgemacht: Die bestimmt der Besucher, damit ließe sich der Schutz umgehen.
+     */
     private static function is_login_request(): bool {
-        $path = self::request_path();
-        if ( basename( $path ) === 'wp-login.php' ) {
-            return true;
-        }
-        $hide_slug = trim( (string) get_option( 'fgr_hide_login_slug', '' ), '/' );
-        if ( '' !== $hide_slug ) {
-            $home_path  = (string) parse_url( home_url( '/' ), PHP_URL_PATH );
-            $login_path = untrailingslashit( $home_path ) . '/' . $hide_slug;
-            if ( untrailingslashit( $path ) === untrailingslashit( $login_path ) ) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static function request_path(): string {
-        $uri = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/'; // phpcs:ignore
-        return (string) parse_url( $uri, PHP_URL_PATH );
+        return did_action( 'login_init' ) > 0;
     }
 
     /** Aktuelle URL zum Zurückleiten nach erfolgreicher Eingabe (wp_safe_redirect prüft den Host) */
